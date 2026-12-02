@@ -11,24 +11,28 @@
         {{-- Bento: 3-column layout (stacks on mobile, side-by-side on lg) --}}
         <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[38fr_32fr_30fr]">
 
-            {{-- Left column — hero identity, video, clock, nyan cat --}}
+            {{-- Columns are balanced by hand so they end at roughly the same height on desktop --}}
+
+            {{-- Left column — hero identity, video, clock, nyan cat, Strava summary --}}
             <div class="flex min-w-0 flex-col gap-4">
                 @include('partials.bento.profile')
                 @include('partials.bento.youtube')
                 @include('partials.bento.clock')
                 @include('partials.bento.particles')
+                @include('partials.bento.strava-summary')
             </div>
 
-            {{-- Middle column — quote, now, spotify --}}
+            {{-- Middle column — quote, Spotify Wrapped, now --}}
             <div class="flex min-w-0 flex-col gap-4">
                 @include('partials.bento.quote')
+                @include('partials.bento.wrapped')
                 @include('partials.bento.now')
-                @include('partials.bento.spotify')
             </div>
 
-            {{-- Right column — contact, Strava --}}
+            {{-- Right column — contact, Spotify, Strava ride --}}
             <div class="flex min-w-0 flex-col gap-4">
                 @include('partials.bento.contact')
+                @include('partials.bento.spotify')
                 @include('partials.bento.strava')
             </div>
 
