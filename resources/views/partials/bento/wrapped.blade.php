@@ -1,6 +1,6 @@
 <x-bento.card :padded="false" class="flex w-full flex-col">
     <h2 class="mb-4 px-4 pt-4 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-        {{ __('47,030 minutes of K-pop and zero regrets', 'sage') }}
+        {{ __('Goofy ahh songs', 'sage') }}
     </h2>
     <div class="px-4 pb-4">
         <img
