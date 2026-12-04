@@ -43,7 +43,7 @@ function initThemeToggle() {
 }
 
 // ---------------------------------------------------------------------------
-// Bento card intro — staggered fade-in with the Web Animations API
+// Bento card intro — transform-only entrance keeps LCP content visible
 // ---------------------------------------------------------------------------
 function initBentoIntro() {
   const cards = Array.from(document.querySelectorAll('[data-bento-card]'));
@@ -53,14 +53,14 @@ function initBentoIntro() {
   cards.forEach((card, index) => {
     const animation = card.animate(
       [
-        { opacity: 0, transform: 'translateY(20px) scale(.97)' },
-        { opacity: 1, transform: 'translateY(0) scale(1)' },
+        { transform: 'translateY(16px) scale(.98)' },
+        { transform: 'translateY(0) scale(1)' },
       ],
       {
-        duration: 550,
-        delay: 150 + index * 55,
+        duration: 450,
+        delay: index * 40,
         easing: 'cubic-bezier(.16, 1, .3, 1)',
-        fill: 'both',
+        fill: 'backwards',
       }
     );
 

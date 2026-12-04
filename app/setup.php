@@ -110,7 +110,7 @@ function luisdev_gtm_enabled(): bool
 }
 
 /**
- * Load GTM asynchronously with its data layer ready before the container.
+ * Load GTM after initial rendering while keeping the data layer available early.
  *
  * @return void
  */
@@ -126,17 +126,8 @@ add_action('wp_enqueue_scripts', function () {
         'https://www.googletagmanager.com/gtm.js'
     );
 
-    wp_register_script(
-        'luisdev-gtm',
-        esc_url_raw($containerUrl),
-        [],
-        null,
-        ['strategy' => 'async', 'in_footer' => false]
-    );
-
-    wp_add_inline_script(
-        'luisdev-gtm',
-        <<<'JS'
+    $containerUrl = wp_json_encode(esc_url_raw($containerUrl), JSON_UNESCAPED_SLASHES);
+    $loader = <<<'JS'
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
@@ -146,10 +137,39 @@ window.dataLayer.push({
     event: 'gtm.js'
 });
 window.gtag('js', new Date());
-JS,
-        'before'
-    );
 
+var loadGtm = function () {
+    if (document.documentElement.dataset.gtmLoaded) {
+        return;
+    }
+
+    document.documentElement.dataset.gtmLoaded = 'true';
+
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = %s;
+    document.head.appendChild(script);
+};
+
+var scheduleGtm = function () {
+    window.setTimeout(function () {
+        if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadGtm, { timeout: 2000 });
+        } else {
+            loadGtm();
+        }
+    }, 500);
+};
+
+if (document.readyState === 'complete') {
+    scheduleGtm();
+} else {
+    window.addEventListener('load', scheduleGtm, { once: true });
+}
+JS;
+
+    wp_register_script('luisdev-gtm', false, [], null, ['in_footer' => false]);
+    wp_add_inline_script('luisdev-gtm', sprintf($loader, $containerUrl));
     wp_enqueue_script('luisdev-gtm');
 });
 
