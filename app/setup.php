@@ -9,6 +9,183 @@ namespace App;
 use Illuminate\Support\Facades\Vite;
 
 /**
+ * Use the theme's canonical output consistently.
+ *
+ * @return void
+ */
+add_action('wp', function () {
+    if (! defined('WPSEO_VERSION')) {
+        remove_action('wp_head', 'rel_canonical');
+    }
+});
+
+/**
+ * Remove WordPress emoji replacement and its external asset requests.
+ *
+ * @return void
+ */
+add_action('init', function () {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('admin_print_scripts', 'print_emoji_detection_script');
+    remove_action('wp_print_styles', 'print_emoji_styles');
+    remove_filter('the_content_feed', 'wp_staticize_emoji');
+    remove_filter('comment_text_rss', 'wp_staticize_emoji');
+    remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+});
+
+/**
+ * Register blog-specific taxonomies and block-pattern organization.
+ *
+ * @return void
+ */
+add_action('init', function () {
+    register_taxonomy('series', ['post'], [
+        'labels' => [
+            'name' => __('Series', 'sage'),
+            'singular_name' => __('Series', 'sage'),
+            'search_items' => __('Search series', 'sage'),
+            'all_items' => __('All series', 'sage'),
+            'edit_item' => __('Edit series', 'sage'),
+            'view_item' => __('View series', 'sage'),
+            'update_item' => __('Update series', 'sage'),
+            'add_new_item' => __('Add new series', 'sage'),
+            'new_item_name' => __('New series name', 'sage'),
+            'menu_name' => __('Series', 'sage'),
+        ],
+        'description' => __('Groups related articles that should be read in sequence.', 'sage'),
+        'public' => true,
+        'hierarchical' => true,
+        'show_in_rest' => true,
+        'show_admin_column' => true,
+        'show_tagcloud' => false,
+        'rewrite' => [
+            'slug' => 'series',
+            'with_front' => false,
+        ],
+    ]);
+
+    if (function_exists('register_block_pattern_category')) {
+        register_block_pattern_category('luisdev-blog', [
+            'label' => __('LuisDev blog', 'sage'),
+            'description' => __('Reusable patterns for technical articles and project notes.', 'sage'),
+        ]);
+    }
+});
+
+/**
+ * Resolve the production Google Tag Manager container.
+ */
+function luisdev_gtm_id(): string
+{
+    $containerId = defined('LUISDEV_GTM_ID')
+        ? (string) constant('LUISDEV_GTM_ID')
+        : 'GTM-NK2CXS8T';
+
+    return preg_match('/^GTM-[A-Z0-9]+$/', $containerId)
+        ? $containerId
+        : 'GTM-NK2CXS8T';
+}
+
+/**
+ * Keep production analytics out of local, preview, and automated contexts.
+ */
+function luisdev_gtm_enabled(): bool
+{
+    $host = wp_parse_url(home_url('/'), PHP_URL_HOST);
+    $isLocalHost = ! $host
+        || in_array($host, ['localhost', '127.0.0.1'], true)
+        || str_ends_with($host, '.local');
+
+    $enabled = ! $isLocalHost
+        && wp_get_environment_type() === 'production'
+        && ! is_admin()
+        && ! is_feed()
+        && ! is_preview()
+        && ! is_customize_preview()
+        && ! wp_doing_ajax()
+        && ! wp_doing_cron()
+        && ($_SERVER['HTTP_DNT'] ?? '0') !== '1';
+
+    return (bool) apply_filters('luisdev_gtm_enabled', $enabled);
+}
+
+/**
+ * Load GTM asynchronously with its data layer ready before the container.
+ *
+ * @return void
+ */
+add_action('wp_enqueue_scripts', function () {
+    if (! luisdev_gtm_enabled()) {
+        return;
+    }
+
+    $containerId = luisdev_gtm_id();
+    $containerUrl = add_query_arg(
+        'id',
+        rawurlencode($containerId),
+        'https://www.googletagmanager.com/gtm.js'
+    );
+
+    wp_register_script(
+        'luisdev-gtm',
+        esc_url_raw($containerUrl),
+        [],
+        null,
+        ['strategy' => 'async', 'in_footer' => false]
+    );
+
+    wp_add_inline_script(
+        'luisdev-gtm',
+        <<<'JS'
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () {
+    window.dataLayer.push(arguments);
+};
+window.dataLayer.push({
+    'gtm.start': Date.now(),
+    event: 'gtm.js'
+});
+window.gtag('js', new Date());
+JS,
+        'before'
+    );
+
+    wp_enqueue_script('luisdev-gtm');
+});
+
+/**
+ * Add the standard no-script GTM fallback immediately after the body opens.
+ *
+ * @return void
+ */
+add_action('wp_body_open', function () {
+    if (! luisdev_gtm_enabled()) {
+        return;
+    }
+
+    $url = add_query_arg(
+        'id',
+        luisdev_gtm_id(),
+        'https://www.googletagmanager.com/ns.html'
+    );
+
+    printf(
+        '<noscript><iframe src="%1$s" height="0" width="0" style="display:none;visibility:hidden" aria-hidden="true" tabindex="-1" title="%2$s"></iframe></noscript>',
+        esc_url($url),
+        esc_attr__('Google Tag Manager', 'sage')
+    );
+}, 1);
+
+/**
+ * Avoid exposing the application framework in response headers.
+ *
+ * @return void
+ */
+add_action('send_headers', function () {
+    header_remove('X-Powered-By');
+});
+
+/**
  * Inject styles into the block editor.
  *
  * @return array
@@ -102,11 +279,19 @@ add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
 
     /**
+     * Advertise and expose the site's native RSS feeds.
+     */
+    add_theme_support('automatic-feed-links');
+
+    /**
      * Enable post thumbnail support.
      *
      * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
      */
     add_theme_support('post-thumbnails');
+    add_image_size('blog-card', 720, 405, true);
+    add_image_size('blog-featured', 1600, 1000, false);
+    add_image_size('blog-social', 1200, 630, true);
 
     /**
      * Enable responsive embed support.
@@ -114,6 +299,8 @@ add_action('after_setup_theme', function () {
      * @link https://developer.wordpress.org/block-editor/how-to-guides/themes/theme-support/#responsive-embedded-content
      */
     add_theme_support('responsive-embeds');
+    add_theme_support('align-wide');
+    add_theme_support('editor-styles');
 
     /**
      * Enable HTML5 markup support.

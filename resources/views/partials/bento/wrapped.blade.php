@@ -4,11 +4,14 @@
     </h2>
     <div class="px-4 pb-4">
         <img
-            src="{{ asset('resources/images/spotify-wrapped-2026.webp') }}"
+            src="{{ asset('resources/images/spotify-wrapped-2026-720.webp') }}"
+            srcset="{{ asset('resources/images/spotify-wrapped-2026-720.webp') }} 720w, {{ asset('resources/images/spotify-wrapped-2026.webp') }} 1080w"
+            sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
             alt="{{ __('My Spotify Wrapped 2026: top artists izna, TAEYEON, LE SSERAFIM, ILLIT and fromis_9; top song For My Dream; 47,030 minutes listened; top genre K-Pop', 'sage') }}"
-            width="1080"
-            height="1920"
+            width="720"
+            height="1280"
             loading="lazy"
+            decoding="async"
             class="block h-auto w-full rounded-xl"
         />
     </div>

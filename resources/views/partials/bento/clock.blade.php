@@ -8,12 +8,11 @@
     </div>
 
     <div class="relative mt-4">
-        <p
+        <time
             id="ph-time"
             class="font-sans text-5xl font-bold tabular-nums tracking-tight text-neutral-50 sm:text-6xl"
-            aria-live="polite"
             aria-label="{{ __('Current Philippine time', 'sage') }}"
-        >--:--:-- --</p>
+        >--:--:-- --</time>
         <p
             id="ph-date"
             class="mt-2 text-sm font-medium text-neutral-400"

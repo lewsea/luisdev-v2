@@ -11,6 +11,71 @@
 
 # Sage
 
+## luisdev operations
+
+Build production assets from the theme directory:
+
+```sh
+npm run build
+vendor/bin/pint --test
+```
+
+## Blog
+
+The bento portfolio remains the front page. WordPress's posts page is a separate `/blog/` index.
+
+### Required WordPress setup
+
+1. Install and activate Yoast SEO:
+
+   ```sh
+   wp plugin install wordpress-seo --activate
+   ```
+
+2. In **Settings → Reading**, use a static page for the front page and assign the existing **Home** page as the homepage and **Blog** as the posts page.
+3. Assign a menu containing Home and Blog to **Primary Navigation**.
+4. Keep new comments open in **Settings → Discussion**, and enable **Users must be registered and logged in to comment**.
+5. Configure Yoast's site representation as a **Person**, enable breadcrumbs, and keep attachment pages noindexed if attachment detail templates remain enabled.
+6. Flush rewrites after deploying `series` taxonomy changes:
+
+   ```sh
+   wp rewrite flush --hard
+   ```
+
+The active theme falls back to its own basic metadata only when Yoast is unavailable. With Yoast active, the plugin is the sole owner of titles, canonical URLs, robots, Open Graph, Twitter cards, sitemaps, and schema.
+
+### Editorial workflow
+
+- Use `Series` for multi-part posts. Series receive public `/series/{slug}/` archives and previous/next navigation.
+- Use categories for broad topics and tags for specific technologies.
+- Write article section anchors as H2/H3 headings. The single-post template assigns stable IDs and builds a table of contents automatically; Gutenberg-provided anchors are preserved.
+- Add `language-php`, `language-js`, or another language class to code output when available. The front end adds a copy button and language label without requiring JavaScript for the code itself.
+- Four registered **LuisDev blog** patterns are available in the block inserter: Article intro, Technical callout, Code and notes, and Series note.
+- Featured images use dedicated card and article sizes. Regenerate existing media after changing the image-size definitions.
+
+### Blog surfaces
+
+The theme styles the blog index, single posts, post series, categories, tags, dates, authors, search, 404 recovery, pagination, password-protected posts, attachment details, threaded comments, and RSS links. Single posts add reading time/progress, a table of contents, series navigation, share/copy controls, author attribution, previous/next links, and related posts.
+
+Comments use WordPress core. Logged-out visitors see the login requirement instead of an anonymous form; the existing per-post **Allow comments** control can still close a discussion.
+
+### Analytics
+
+Google Tag Manager container `GTM-NK2CXS8T` is installed through WordPress in `app/setup.php`. Production pages receive:
+
+- the asynchronous `gtm.js` loader with a data layer bootstrap
+- the standard no-script iframe fallback
+- `luisdev_interaction` events for contact, outbound profile/project, fallback, and embed activation
+- a `gtag()` helper compatible with the provided container
+
+Analytics is disabled on local hosts, non-production environments, previews, automated/admin requests, and requests carrying `DNT: 1`. To use a different container, define `LUISDEV_GTM_ID` in `wp-config.php`:
+
+```php
+define('LUISDEV_GTM_ID', 'GTM-XXXXXXX');
+```
+
+Configure Google tags, consent mode, and internal-traffic exclusions inside the GTM container; the theme deliberately does not send personal data with custom events.
+
 **Advanced hybrid WordPress starter theme with Laravel Blade and Tailwind CSS**
 
 - 🔧 Clean, efficient theme templating with Laravel Blade

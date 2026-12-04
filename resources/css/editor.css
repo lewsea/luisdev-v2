@@ -4,15 +4,15 @@
    Editor design tokens  (mirror app.css theme values)
    ───────────────────────────────────────────────────────────── */
 :root {
-  --ed-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --ed-font: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ed-ink: #0a0a0a;
   --ed-ink-2: #1a1a1a;
   --ed-muted: #5c5c5c;
   --ed-line: #d0cfc8;
   --ed-cream: #f0efea;
-  --ed-brand: #43c3f9;
-  --ed-gold: #c8953a;
+  --ed-brand: #b8ff2e;
+  --ed-on-brand: #171717;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -326,7 +326,7 @@
 
 .editor-styles-wrapper .wp-block-button:not(.is-style-outline) .wp-block-button__link {
   background-color: var(--ed-brand) !important;
-  color: #fff !important;
+  color: var(--ed-on-brand) !important;
   border: none !important;
 }
 
@@ -409,7 +409,7 @@
   font-size: 0.8125rem;
   font-weight: 600;
   background: var(--ed-brand);
-  color: #fff;
+  color: var(--ed-on-brand);
   padding: 0.45rem 0.875rem;
   border-radius: 6px;
   text-decoration: none;
@@ -422,4 +422,42 @@
 .editor-styles-wrapper .wp-block-group.has-background {
   padding: 1.5rem;
   border-radius: 8px;
+}
+
+/* Blog patterns */
+.editor-styles-wrapper .blog-article-intro {
+  border-bottom: 1px solid var(--ed-line);
+  padding-bottom: 1.5rem;
+}
+
+.editor-styles-wrapper .blog-kicker {
+  color: #4f7a00;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.editor-styles-wrapper .blog-lede {
+  color: var(--ed-muted);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.editor-styles-wrapper .blog-callout,
+.editor-styles-wrapper .blog-series-note {
+  border: 1px solid #9fcf51;
+  border-radius: 10px;
+  background: #f5ffd8;
+  padding: 1.25rem 1.4rem;
+  margin: 2rem 0;
+}
+
+.editor-styles-wrapper .blog-code-notes {
+  margin-block: 2.25rem;
+}
+
+.editor-styles-wrapper .blog-code-notes__grid {
+  align-items: start;
 }

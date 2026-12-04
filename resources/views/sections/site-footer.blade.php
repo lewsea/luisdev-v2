@@ -5,13 +5,17 @@
             &copy; {{ date('Y') }} {!! $siteName !!}. {{ __('All rights reserved.', 'sage') }}
         </p>
 
-        <a href="#app"
-            class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium transition hover:text-neon-600 dark:hover:text-neon-300">
-            {{ __('Back to top', 'sage') }}
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-            </svg>
-        </a>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+            <x-blog.feed-link />
+
+            <a href="#app"
+                class="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 py-1 font-medium transition hover:text-neon-600 dark:hover:text-neon-300">
+                {{ __('Back to top', 'sage') }}
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                </svg>
+            </a>
+        </div>
     </div>
 </footer>

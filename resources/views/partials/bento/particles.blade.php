@@ -1,11 +1,17 @@
 <x-bento.card :padded="false" class="w-full flex-1">
     <div class="relative aspect-video w-full overflow-hidden bg-neutral-950">
-        <img
-            src="{{ asset('resources/images/nyan-cat.gif') }}"
-            alt="{{ __('nyan cat', 'sage') }}"
-            class="h-full w-full object-contain"
-            loading="lazy"
-        />
+        <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{ asset('resources/images/nyan-cat-poster.webp') }}">
+            <img
+                src="{{ asset('resources/images/nyan-cat.gif') }}"
+                alt="{{ __('Nyan Cat animation', 'sage') }}"
+                width="900"
+                height="240"
+                class="h-full w-full object-contain"
+                loading="lazy"
+                decoding="async"
+            />
+        </picture>
         <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-neutral-950/80 to-transparent p-4">
             <div>
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-neon-300">NON-STOP NYAN CAT</p>

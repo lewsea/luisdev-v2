@@ -8,7 +8,8 @@
         </div>
         <a href="https://www.figma.com/design/iqqSyyo8kvBPGd4iVTlyug/Positive-Energy" target="_blank"
             rel="noopener noreferrer"
-            class="group/figma relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-neutral-900 py-2 pl-2 pr-4 text-sm font-medium text-neutral-50 no-underline shadow-sm transition hover:shadow-[0_0_24px_-4px_var(--color-neon-400)] dark:bg-neon-400 dark:text-neutral-900 mt-4 md:mt-0">
+            data-analytics-event="Project opened" data-analytics-label="Positive Energy"
+            class="group/figma relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full bg-neutral-900 py-2 pl-2 pr-4 text-sm font-medium text-neutral-50 no-underline shadow-sm transition hover:shadow-[0_0_24px_-4px_var(--color-neon-400)] dark:bg-neon-400 dark:text-neutral-900 mt-4 md:mt-0">
             <span
                 class="flex h-7 w-7 items-center justify-center rounded-full bg-neon-400 text-neutral-900 transition group-hover/figma:rotate-12 dark:bg-neutral-900 dark:text-neon-400">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 38 57" fill="none"
@@ -28,11 +29,15 @@
             </svg>
         </a>
     </div>
-    <div class="aspect-[16/9] w-full bg-cream-200 dark:bg-neutral-800">
-        <iframe class="h-full w-full"
-            src="https://embed.figma.com/design/iqqSyyo8kvBPGd4iVTlyug/Positive-Energy?node-id=0-1&embed-host=share"
-            allowfullscreen loading="lazy"></iframe>
-    </div>
+    <x-bento.embed-loader
+        class="aspect-[16/9] w-full bg-cream-200 dark:bg-neutral-800"
+        src="https://embed.figma.com/design/iqqSyyo8kvBPGd4iVTlyug/Positive-Energy?node-id=0-1&embed-host=share"
+        title="{{ __('Positive Energy Figma project', 'sage') }}"
+        provider="Figma"
+        fallbackHref="https://www.figma.com/design/iqqSyyo8kvBPGd4iVTlyug/Positive-Energy"
+        fallbackLabel="{{ __('Open Positive Energy in Figma', 'sage') }}"
+        :allow-fullscreen="true"
+    />
 </x-bento.card>
 
 <x-bento.card :padded="false" class="flex w-full flex-col">
@@ -45,7 +50,8 @@
         </div>
         <a href="https://www.figma.com/design/wHdllvt14ruLBGBturMQJe/Watermen-Plumbing" target="_blank"
             rel="noopener noreferrer"
-            class="group/figma relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-neutral-900 py-2 pl-2 pr-4 text-sm font-medium text-neutral-50 no-underline shadow-sm transition hover:shadow-[0_0_24px_-4px_var(--color-neon-400)] dark:bg-neon-400 dark:text-neutral-900 mt-4 md:mt-0">
+            data-analytics-event="Project opened" data-analytics-label="Watermen Plumbing"
+            class="group/figma relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full bg-neutral-900 py-2 pl-2 pr-4 text-sm font-medium text-neutral-50 no-underline shadow-sm transition hover:shadow-[0_0_24px_-4px_var(--color-neon-400)] dark:bg-neon-400 dark:text-neutral-900 mt-4 md:mt-0">
             <span
                 class="flex h-7 w-7 items-center justify-center rounded-full bg-neon-400 text-neutral-900 transition group-hover/figma:rotate-12 dark:bg-neutral-900 dark:text-neon-400">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 38 57" fill="none"
@@ -65,9 +71,13 @@
             </svg>
         </a>
     </div>
-    <div class="aspect-[16/9] w-full bg-cream-200 dark:bg-neutral-800">
-        <iframe class="h-full w-full"
-            src="https://embed.figma.com/design/wHdllvt14ruLBGBturMQJe/Watermen-Plumbing?node-id=0-1&embed-host=share"
-            allowfullscreen loading="lazy"></iframe>
-    </div>
+    <x-bento.embed-loader
+        class="aspect-[16/9] w-full bg-cream-200 dark:bg-neutral-800"
+        src="https://embed.figma.com/design/wHdllvt14ruLBGBturMQJe/Watermen-Plumbing?node-id=0-1&embed-host=share"
+        title="{{ __('Watermen Plumbing Figma project', 'sage') }}"
+        provider="Figma"
+        fallbackHref="https://www.figma.com/design/wHdllvt14ruLBGBturMQJe/Watermen-Plumbing"
+        fallbackLabel="{{ __('Open Watermen Plumbing in Figma', 'sage') }}"
+        :allow-fullscreen="true"
+    />
 </x-bento.card>

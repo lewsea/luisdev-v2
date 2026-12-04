@@ -27,7 +27,7 @@
             @endif
 
             @if ($totalPosts > 0)
-                <p class="text-sm text-neutral-500 dark:text-neutral-500">
+                <p class="text-sm text-neutral-500 dark:text-neutral-400">
                     {{ sprintf(_n('%s post', '%s posts', $totalPosts, 'sage'), number_format_i18n($totalPosts)) }}
                 </p>
             @endif

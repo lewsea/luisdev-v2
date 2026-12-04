@@ -1,3 +1,8 @@
+@php
+    $postsPageId = (int) get_option('page_for_posts');
+    $blogUrl = $postsPageId ? get_permalink($postsPageId) : home_url('/');
+@endphp
+
 <header
     class="sticky top-0 z-40 border-b border-cream-300/60 bg-cream-100/80 backdrop-blur-xl transition-colors dark:border-neutral-800 dark:bg-neutral-950/80">
     <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
@@ -27,13 +32,18 @@
                 ]) !!}
             @endif
 
-            <a href="{{ home_url('/') }}"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cream-300/60 bg-cream-50 text-neutral-700 shadow-sm transition hover:bg-cream-200 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
-                aria-label="{{ __('Home', 'sage') }}" title="{{ __('Home', 'sage') }}">
+            <a href="{{ $blogUrl }}"
+                class="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-neutral-700 transition hover:bg-cream-200 hover:text-neutral-900 sm:hidden dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100">
+                {{ __('Blog', 'sage') }}
+            </a>
+
+            <a href="{{ home_url('/?s=') }}"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cream-300/60 bg-cream-50 text-neutral-700 shadow-sm transition hover:bg-cream-200 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                aria-label="{{ __('Search the blog', 'sage') }}" title="{{ __('Search the blog', 'sage') }}">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                     stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round"
-                        d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                        d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                 </svg>
             </a>
 

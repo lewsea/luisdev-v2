@@ -1,7 +1,7 @@
 <x-bento.card class="flex w-full flex-col justify-between">
     <div class="flex items-center gap-4">
         <div class="relative">
-            <img src="https://avatars.githubusercontent.com/u/55370617" alt="{{ __('Luis Gudmalin', 'sage') }}" width="96" height="96" loading="eager" class="h-24 w-24 rounded-full ring-4 ring-cream-200 dark:ring-neutral-800" />
+            <img src="{{ asset('resources/images/luis-gudmalin.webp') }}" alt="{{ __('Luis Gudmalin', 'sage') }}" width="96" height="96" loading="eager" fetchpriority="high" decoding="async" class="h-24 w-24 rounded-full object-cover ring-4 ring-cream-200 dark:ring-neutral-800" />
             <span aria-hidden="true" class="absolute bottom-0.5 right-0.5 h-3 w-3 shrink-0 rounded-full bg-neon-400 ring-2 ring-white dark:ring-neutral-950 transition group-hover/now:scale-125"></span>
         </div>
         <div>
@@ -16,7 +16,7 @@
             </p>
         </div>
     </div>
-    <p class="mt-6 max-w-md text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+    <p class="mt-6 max-w-md text-base leading-relaxed text-neutral-700 dark:text-neutral-300" lang="ko">
         {{ __(
             '날 이렇게 만들어
                 내일부턴 너와 남이 되길 비는 내가 싫지만

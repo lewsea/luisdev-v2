@@ -19,7 +19,7 @@
         </h1>
 
         @if ($query)
-            <p class="text-sm text-neutral-500 dark:text-neutral-500">
+            <p class="text-sm text-neutral-500 dark:text-neutral-400">
                 {{ sprintf(_n('%s result found', '%s results found', $totalResults, 'sage'), number_format_i18n($totalResults)) }}
             </p>
         @endif

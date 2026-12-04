@@ -1,6 +1,6 @@
 # DESIGN.md — luisdev Theme Design Reference
 
-A bento-grid personal portfolio built on Sage 11 (Acorn, Blade, Tailwind CSS v4, Vite).
+A bento-grid personal portfolio and long-form blog built on Sage 11 (Acorn, Blade, Tailwind CSS v4, Vite).
 
 ---
 
@@ -11,7 +11,7 @@ The site is a **bento-grid portfolio** — a mosaic of self-contained cards that
 - **Dark-first.** Dark mode is the default; light mode is opt-in and persisted in `localStorage`.
 - **Warm neutrals + neon-green accent.** Light surfaces use a cream/paper palette; the single accent color is a vivid neon green used for interactive highlights, live-status indicators, and call-to-action elements.
 - **Minimal chrome.** No persistent header or footer on the front page — the layout shell (`layouts/bento.blade.php`) renders only `<main>`.
-- **Motion as delight.** Bento cards animate in with a randomised GSAP stagger on every load; hover states translate/lift cards; status dots pulse with CSS `animate-ping`.
+- **Motion as delight.** Bento cards animate in with a short Web Animations stagger; hover states translate/lift cards; status dots pulse with CSS `animate-ping`. Reduced-motion users receive static states.
 
 ---
 
@@ -35,7 +35,7 @@ Defined in `resources/css/app.css` via `@theme {}`.
 | `neon-300` | `#d4ff5a` | Dark-mode hover text on links, eyebrow labels on dark cards                        |
 | `neon-400` | `#b8ff2e` | Status pulse rings, CTA background, card `invert` tone in dark mode, border hovers |
 | `neon-500` | `#9eff00` | Inner dot of live-status indicators                                                |
-| `neon-600` | `#7ee600` | Repo name hover in light mode                                                      |
+| `neon-600` | `#4f7a00` | Accessible link/hover accent in light mode                                         |
 
 ### Neutrals
 
@@ -56,7 +56,7 @@ Standard Tailwind neutral scale. Key semantic roles:
 | Property     | Value                                                                                     |
 | ------------ | ----------------------------------------------------------------------------------------- |
 | Font family  | `"Google Sans"`, `"Google Sans Text"`, then system-ui fallbacks                           |
-| Load method  | `<link>` preconnect + stylesheet from `fonts.googleapis.com` in `layouts/bento.blade.php` |
+| Load method  | `<link>` preconnect + stylesheet from `fonts.googleapis.com` in the bento/site layouts     |
 | Base class   | `font-sans` applied to `<body>`                                                           |
 | Antialiasing | `antialiased` on `<body>`                                                                 |
 
@@ -95,6 +95,21 @@ Extends `layouts.bento`. The outer wrapper is `mx-auto max-w-7xl px-4 py-8 sm:px
 Implemented with `flex flex-col gap-4 lg:flex-row lg:items-start` for the three columns, and a separate `mt-4 flex flex-col gap-4` div for the full-width rows.
 
 A `<div class="h-24">` spacer at the bottom prevents the floating pill from covering the last card.
+
+### Blog Shell — `layouts/site.blade.php`
+
+- The portfolio stays at `/`; the WordPress posts page renders at `/blog/` through `home.blade.php`.
+- A sticky, mobile-safe site header provides Home, Blog, search, and the theme toggle without appearing on the bento front page.
+- The content container is `max-w-5xl`; single article text is usually `max-w-3xl`, with a `14rem` table-of-contents column at large widths.
+- The site footer exposes RSS and back-to-top controls.
+
+### Blog Template Coverage
+
+- Blog index, generic archive, category, tag, date, custom taxonomy, and `series` archive.
+- Author archive with avatar, bio, and post count.
+- Single post with article metadata, featured media, TOC, pagination, tags, series navigation, sharing, author card, previous/next navigation, related posts, and comments.
+- Search results, no-results states, 404 recovery, paginated listings, password-protected posts, and noindexed attachment detail pages.
+- Static pages use the same site shell instead of the starter theme layout.
 
 ---
 
@@ -175,12 +190,32 @@ Contains an animated `<x-bento.status-dot>` (ping + solid dot) as a live indicat
 
 ---
 
+## Blog Components (`resources/views/components/blog/`)
+
+### Shared route components
+
+- `archive-discovery` — post search, RSS, top categories, and active series.
+- `breadcrumbs` — an accessible wrapper around Yoast breadcrumbs.
+- `feed-link` — reusable RSS discovery in the blog hero and footer.
+
+### Single-article components
+
+- `reading-progress` — a 1px fixed progress indicator driven by the article's scroll distance.
+- `table-of-contents` — H2/H3 links with progressive active-section emphasis.
+- `series-navigation` — previous/next links plus part and total counts.
+- `share-actions` — X, LinkedIn, email, Web Share, and copy-link controls with an announced status.
+- `related-posts` — up to three cards selected by series, category, tag, and recent-post fallback.
+
+`components/post-card.blade.php` is shared by every listing. It uses the `blog-card` image size, responsive `sizes`, primary category, optional series, reading time, author, date, and a safe text excerpt.
+
+---
+
 ## Bento Partials (`resources/views/partials/bento/`)
 
 ### `profile`
 
 - `<x-bento.card>` (cream, padded).
-- Avatar from `avatars.githubusercontent.com`; `ring-4 ring-cream-200 dark:ring-neutral-800`.
+- Local optimized avatar; `ring-4 ring-cream-200 dark:ring-neutral-800`.
 - Inline `bg-neon-400` dot at `bottom-0.5 right-0.5` as an "online" indicator.
 - Heading: name (`text-xl font-bold sm:text-3xl`), role subtitle below.
 - Short bio text underneath in `text-neutral-700 dark:text-neutral-300`.
@@ -188,15 +223,16 @@ Contains an animated `<x-bento.status-dot>` (ping + solid dot) as a live indicat
 ### `youtube`
 
 - `<x-bento.card :padded="false">`.
-- `aspect-video` iframe embed (YouTube), `loading="lazy"`.
+- Privacy-preserving click-to-load facade; the YouTube iframe is inserted only after activation and uses the no-cookie embed host.
 
 ### `clock`
 
 - `<x-bento.card tone="dark">`.
 - Neon-300 eyebrow + UTC+8 badge.
 - Decorative glow blob: `bg-neon-400/20 blur-3xl`.
-- Live time displayed in `#ph-time` (`text-5xl sm:text-6xl font-bold tabular-nums`), updated every second by `initClock()` in JS.
+- Live time displayed in the `#ph-time` `<time>` element (`text-5xl sm:text-6xl font-bold tabular-nums`), updated every second by `initClock()` in JS.
 - Date in `#ph-date` (`text-sm font-medium text-neutral-400`).
+- The timer pauses while the document is hidden and does not use a live region.
 
 ### `quote`
 
@@ -214,7 +250,7 @@ Contains an animated `<x-bento.status-dot>` (ping + solid dot) as a live indicat
 ### `particles`
 
 - `<x-bento.card :padded="false">`.
-- Static GIF of particles.js animation as a decorative visual.
+- Optimized local GIF with intrinsic dimensions; reduced-motion users receive a WebP poster instead.
 - Gradient overlay at bottom (`from-neutral-950/80 to-transparent`) contains a Nyan Cat timer (`#nyan-timer`) updated by `initNyanTimer()` in JS, and a `canvas` badge with a fast-blinking neon dot.
 
 ### `contact`
@@ -229,13 +265,13 @@ Contains an animated `<x-bento.status-dot>` (ping + solid dot) as a live indicat
 
 - `<x-bento.card>` (cream, flex-1 so it fills remaining height in its column).
 - Eyebrow: "On Repeat".
-- Spotify embed iframe (`height="410"`, dark theme via `theme=0`), `border-radius:12px`.
+- Click-to-load Spotify facade with a direct playlist fallback; no Spotify requests occur before activation.
 
 ### `github`
 
 - `<x-bento.card>` (cream, full-width row).
 - Header with eyebrow + "View on GitHub" link badge (cream → neon on hover).
-- Fetches pinned repos via `GitHubPinned` view composer; cached 1 hour as WP transient.
+- Fetches recently pushed public repos via `GitHubPinned` view composer; cached 1 hour as WP transient.
 - Repo grid: `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`, each card is a link that lifts on hover, border turns neon-400.
 - Shows language color dot, star count, fork count.
 - Empty state: dashed border placeholder with GitHub link.
@@ -245,19 +281,19 @@ Contains an animated `<x-bento.status-dot>` (ping + solid dot) as a live indicat
 - Two `<x-bento.card :padded="false">` blocks stacked vertically (full-width row).
 - Each has a header with project title + "Open in Figma" pill button (dark bg → neon glow on hover; inverted in dark mode to neon-400 bg).
 - Figma icon inside the button rotates `group-hover/figma:rotate-12`.
-- `aspect-[16/9]` Figma embed iframe below, `loading="lazy"`.
+- Click-to-load `aspect-[16/9]` Figma facade with a direct project fallback.
 - Projects: _Positive Energy_, _Watermen Plumbing_.
 
 ---
 
 ## Animations & Motion
 
-### GSAP Bento Intro (`initBentoIntro`)
+### Web Animations Bento Intro (`initBentoIntro`)
 
-On page load, all `[data-bento-card]` elements are set to `opacity:0, y:20, scale:0.97`, then **shuffled** and animated in with:
+On page load, all `[data-bento-card]` elements animate from `opacity:0, translateY(20px), scale(.97)` with:
 
-- `duration: 0.55s`, `ease: 'power2.out'`, `stagger: 0.07s`, `delay: 0.2s`.
-- Props cleared after animation so they don't interfere with hover/focus.
+- `duration: 0.55s`, a short easing curve, and a 55ms stagger.
+- The animation is skipped when `prefers-reduced-motion: reduce` is active.
 
 ### CSS Animations
 
@@ -276,14 +312,20 @@ On page load, all `[data-bento-card]` elements are set to `opacity:0, y:20, scal
 
 ## JavaScript (`resources/js/app.js`)
 
-Entry point imports GSAP. All features are self-contained init functions called on `DOMContentLoaded`.
+All features are self-contained init functions called on `DOMContentLoaded`; the entry point no longer requires an animation dependency.
 
-| Function            | What it does                                                                                                     |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `initThemeToggle()` | Reads current `dark` class state; toggles it and persists `localStorage.theme` on click of `[data-theme-toggle]` |
-| `initBentoIntro()`  | GSAP randomised stagger fade-in for all `[data-bento-card]`                                                      |
-| `initClock()`       | Updates `#ph-time` and `#ph-date` every second using `Intl` with `Asia/Manila` timezone                          |
-| `initNyanTimer()`   | Increments a second counter and updates `#nyan-timer` text every second                                          |
+| Function                | What it does                                                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `initThemeToggle()`     | Toggles and persists the theme, including accessible pressed state and action labels                                         |
+| `initBentoIntro()`      | Runs the reduced-motion-aware Web Animations intro                                                                          |
+| `initClock()`           | Updates the Philippine time/date and pauses while the document is hidden                                                    |
+| `initNyanTimer()`       | Updates the second counter and pauses while the document is hidden                                                          |
+| `initEmbedLoaders()`    | Inserts named third-party iframes only after explicit activation                                                            |
+| `initAnalyticsEvents()` | Sends GTM `luisdev_interaction` events for contact, social/project, and embed interactions without adding personal data |
+| `initReadingProgress()` | Updates the fixed article progress bar with a `requestAnimationFrame`-throttled scroll calculation                          |
+| `initTableOfContents()` | Marks the currently visible H2/H3 with `aria-current` when `IntersectionObserver` is available                             |
+| `initCodeCopyButtons()` | Progressively wraps article `<pre>` blocks with language labels and announced copy controls                                 |
+| `initShareControls()`   | Adds Web Share and clipboard feedback while reporting failures instead of faking success                                   |
 
 ---
 
@@ -293,10 +335,24 @@ Entry point imports GSAP. All features are self-contained init functions called 
 
 - **File:** `app/View/Composers/GitHubPinned.php`
 - **Views:** `partials.bento.github`
-- **Method:** Fetches pinned repos via the **GitHub GraphQL API** using a stored WP option (`gh_token`).
+- **Method:** Fetches six recently pushed public repos through the GitHub REST API.
 - **Cache:** WP transient `gh_recent_lewsea_v1`, TTL 1 hour.
 - **Fallback:** Returns `[]` on any error so the empty-state placeholder renders.
 - **Language colors:** Hardcoded subset of GitHub's language color map (`LANGUAGE_COLORS` constant).
+
+### `Seo` View Composer
+
+- **File:** `app/View/Composers/Seo.php`
+- **Views:** `*` (all views)
+- Supplies plugin-safe fallback values to `partials/head-seo` only when Yoast SEO is unavailable.
+- Yoast is the active owner of title, canonical, robots, Open Graph, Twitter, sitemap, and structured-data output.
+
+### `Blog` Support Class and `Article` Composer
+
+- **Files:** `app/Support/Blog.php`, `app/View/Composers/Article.php`
+- Reads one prepared article model for the single-post view.
+- Calculates reading time, applies `the_content` filters, adds stable H2/H3 IDs, collects TOC entries, reads series/category/tag terms, and selects related/series posts.
+- Renders the article from prepared content so heading links, copy controls, and visible content use the same source.
 
 ### `App` View Composer
 
@@ -318,7 +374,29 @@ Entry point imports GSAP. All features are self-contained init functions called 
 ## Accessibility Notes
 
 - Skip-to-content link: `<a class="sr-only focus:not-sr-only" href="#main">` in both layout shells.
-- `aria-label` on all icon-only buttons (theme toggle, social icons).
-- `aria-live="polite"` on `#ph-time`.
+- `aria-label`, `aria-pressed`, and action-oriented title state on the theme toggle.
+- The clock uses a semantic `<time>` element without a per-second live-region announcement.
 - `aria-hidden="true"` on all decorative SVGs and glow blobs.
-- `loading="lazy"` on all non-critical iframes and images.
+- Every third-party iframe receives a meaningful title after activation.
+- `loading="lazy"` and intrinsic dimensions on non-critical local images.
+- Global visible focus treatment and reduced-motion overrides cover controls and animations.
+- Blog controls retain native links/buttons, announced copy/share status, no-JavaScript TOC/code readability, and explicit clipboard failure messages.
+- Threaded comments and the registered-only login requirement keep native WordPress semantics.
+- Light-mode link/hover text uses `neon-600` at `#4f7a00` for at least 4.5:1 contrast on cream surfaces.
+
+## SEO, Privacy, and Analytics
+
+- Yoast SEO owns live metadata, schema, breadcrumbs, and `sitemap_index.xml`. The fallback in `partials/head-seo.blade.php` is disabled while Yoast is active; search and 404 routes remain `noindex, follow`.
+- Yoast site representation is Person. Attachment detail pages are available to readers but noindexed.
+- Front-page embeds are privacy-safe placeholders until a visitor activates them.
+- Google Tag Manager container `GTM-NK2CXS8T` is installed via WordPress enqueueing with the standard `gtm.js` data-layer bootstrap and no-script fallback.
+- `LUISDEV_GTM_ID` can override the default container in `wp-config.php`.
+- The analytics loader skips local, preview, admin, automated, and `DNT: 1` requests.
+- Configure tags and consent mode in GTM; the theme only pushes interaction metadata.
+
+## Blog Authoring and Editor System
+
+- `theme.json` exposes a `48rem` content width, `72rem` wide width, block gap, fluid typography, line-height controls, and the Tailwind-generated palette/font system.
+- `resources/css/editor.css` mirrors the site tokens and covers the same Gutenberg content primitives as `.prose`.
+- Registered patterns live in `patterns/`: Article intro, Technical callout, Code and notes, and Series note.
+- The `Series` taxonomy is public, hierarchical, REST-visible, and assigned to standard posts.

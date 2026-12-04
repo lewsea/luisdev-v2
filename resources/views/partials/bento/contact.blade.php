@@ -9,7 +9,7 @@
         </span>
     </div>
 
-    <a href="mailto:luis.gudmalin@gmail.com" title="{{ __('Email Luis', 'sage') }}" class="relative mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-neon-400 px-4 py-3 font-medium text-neutral-900 no-underline transition hover:bg-neon-300 hover:shadow-[0_0_30px_-5px_var(--color-neon-400)]">
+    <a href="mailto:luis.gudmalin@gmail.com" title="{{ __('Email Luis', 'sage') }}" data-analytics-event="Contact clicked" data-analytics-label="Email CTA" class="relative mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-neon-400 px-4 py-3 font-medium text-neutral-900 no-underline transition hover:bg-neon-300 hover:shadow-[0_0_30px_-5px_var(--color-neon-400)]">
         <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
         </svg>

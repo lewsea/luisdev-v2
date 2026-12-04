@@ -38,6 +38,8 @@ class Comments extends Composer
         }
 
         return wp_list_comments([
+            'avatar_size' => 64,
+            'max_depth' => get_option('thread_comments_depth', 5),
             'style' => 'ol',
             'short_ping' => true,
             'echo' => false,

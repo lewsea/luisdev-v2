@@ -1,7 +1,7 @@
 <x-bento.card class="flex w-full flex-col">
     <div class="flex items-center justify-between">
         <x-bento.eyebrow>{{ __('Now', 'sage') }}</x-bento.eyebrow>
-        <span class="text-xs font-medium text-neutral-400 dark:text-neutral-500">{{ date('M j, Y') }}</span>
+        <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400">{{ date('M j, Y') }}</span>
     </div>
 
     <ul class="mt-4 space-y-3">

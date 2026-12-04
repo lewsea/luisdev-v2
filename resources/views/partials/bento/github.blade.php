@@ -6,7 +6,7 @@
                 {{ __('Recent things I have been building', 'sage') }}
             </p>
         </div>
-        <a href="https://github.com/lewsea" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1.5 rounded-full border border-cream-300 bg-cream-100 px-3 py-1.5 text-xs font-medium text-neutral-700 no-underline transition hover:border-neon-400 hover:bg-neon-300/40 sm:inline-flex dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neon-400 dark:hover:bg-neon-400/10 dark:hover:text-neon-300">
+        <a href="https://github.com/lewsea" target="_blank" rel="noopener noreferrer" data-analytics-event="Profile opened" data-analytics-label="GitHub" class="hidden items-center gap-1.5 rounded-full border border-cream-300 bg-cream-100 px-3 py-1.5 text-xs font-medium text-neutral-700 no-underline transition hover:border-neon-400 hover:bg-neon-300/40 sm:inline-flex dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neon-400 dark:hover:bg-neon-400/10 dark:hover:text-neon-300">
             @lewsea <span aria-hidden="true">→</span>
         </a>
     </div>
@@ -14,7 +14,7 @@
     @if (!empty($repos))
         <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
             @foreach ($repos as $repo)
-                <a href="{{ $repo['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="group/repo relative flex flex-col gap-2 rounded-xl border border-cream-300/60 bg-cream-100 p-4 no-underline transition hover:-translate-y-0.5 hover:border-neon-400 hover:bg-cream-50 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-800/60 dark:hover:border-neon-400 dark:hover:bg-neutral-800">
+                <a href="{{ $repo['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" data-analytics-event="Project opened" data-analytics-label="{{ $repo['repo'] ?? $repo['name'] }}" class="group/repo relative flex flex-col gap-2 rounded-xl border border-cream-300/60 bg-cream-100 p-4 no-underline transition hover:-translate-y-0.5 hover:border-neon-400 hover:bg-cream-50 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-800/60 dark:hover:border-neon-400 dark:hover:bg-neutral-800">
                     <div class="flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" class="text-neutral-500 dark:text-neutral-400">
                             <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" />
@@ -60,7 +60,7 @@
     @else
         <div class="mt-5 rounded-xl border border-dashed border-cream-300 bg-cream-100/50 p-6 text-center text-sm text-neutral-500 dark:border-neutral-700 dark:bg-neutral-800/40 dark:text-neutral-400">
             {{ __('Recent repositories will appear here.', 'sage') }}
-            <a href="https://github.com/lewsea" target="_blank" rel="noopener noreferrer" class="font-medium text-neon-600 no-underline hover:text-neon-500 dark:text-neon-400">
+            <a href="https://github.com/lewsea" target="_blank" rel="noopener noreferrer" data-analytics-event="Profile opened" data-analytics-label="GitHub" class="font-medium text-neon-600 no-underline hover:text-neon-500 dark:text-neon-400">
                 {{ __('Visit GitHub', 'sage') }} →
             </a>
         </div>
