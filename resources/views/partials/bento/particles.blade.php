@@ -3,7 +3,9 @@
         <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="{{ asset('resources/images/nyan-cat-poster.webp') }}">
             <img
-                src="{{ asset('resources/images/nyan-cat.gif') }}"
+                src="{{ asset('resources/images/nyan-cat-720.gif') }}"
+                srcset="{{ asset('resources/images/nyan-cat-720.gif') }} 720w, {{ asset('resources/images/nyan-cat.gif') }} 900w"
+                sizes="(min-width: 1024px) 38vw, calc(100vw - 34px)"
                 alt="{{ __('Nyan Cat animation', 'sage') }}"
                 width="900"
                 height="240"

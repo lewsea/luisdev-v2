@@ -1,7 +1,18 @@
 <x-bento.card class="flex w-full flex-col justify-between">
     <div class="flex items-center gap-4">
         <div class="relative">
-            <img src="{{ asset('resources/images/luis-gudmalin.webp') }}" alt="{{ __('Luis Gudmalin', 'sage') }}" width="96" height="96" loading="eager" fetchpriority="high" decoding="async" class="h-24 w-24 rounded-full object-cover ring-4 ring-cream-200 dark:ring-neutral-800" />
+            <img
+                src="{{ asset('resources/images/luis-gudmalin-192.webp') }}"
+                srcset="{{ asset('resources/images/luis-gudmalin-192.webp') }} 192w, {{ asset('resources/images/luis-gudmalin.webp') }} 384w"
+                sizes="96px"
+                alt="{{ __('Luis Gudmalin', 'sage') }}"
+                width="96"
+                height="96"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="h-24 w-24 rounded-full object-cover ring-4 ring-cream-200 dark:ring-neutral-800"
+            />
             <span aria-hidden="true" class="absolute bottom-0.5 right-0.5 h-3 w-3 shrink-0 rounded-full bg-neon-400 ring-2 ring-white dark:ring-neutral-950 transition group-hover/now:scale-125"></span>
         </div>
         <div>

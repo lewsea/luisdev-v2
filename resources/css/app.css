@@ -3,6 +3,14 @@
 @source "../**/*.blade.php";
 @source "../**/*.js";
 
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjIUvQ.woff2") format("woff2");
+}
+
 /* Enable class-based dark mode (Tailwind v4 custom variant) */
 @custom-variant dark (&:where(.dark, .dark *));
 
