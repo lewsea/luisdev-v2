@@ -43,7 +43,7 @@ function initThemeToggle() {
 }
 
 // ---------------------------------------------------------------------------
-// Bento card intro — transform-only entrance keeps LCP content visible
+// Bento card intro: transform-only entrance keeps LCP content visible
 // ---------------------------------------------------------------------------
 function initBentoIntro() {
   const cards = Array.from(document.querySelectorAll('[data-bento-card]'));
@@ -164,30 +164,45 @@ function initAnalyticsEvents() {
 }
 
 function initEmbedLoaders() {
-  document.querySelectorAll('[data-embed]').forEach((shell) => {
-    const trigger = shell.querySelector('[data-embed-trigger]');
-    if (!trigger) return;
+  const shells = Array.from(document.querySelectorAll('[data-embed]'));
+  if (!shells.length) return;
 
-    trigger.addEventListener('click', () => {
-      const iframe = document.createElement('iframe');
-      iframe.src = shell.dataset.embedSrc;
-      iframe.title = shell.dataset.embedTitle;
-      iframe.className = 'h-full w-full';
-      iframe.loading = 'eager';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  const load = (shell) => {
+    if (shell.dataset.embedLoaded === 'true') return;
+    shell.dataset.embedLoaded = 'true';
 
-      if (shell.dataset.embedAllow) {
-        iframe.allow = shell.dataset.embedAllow;
-      }
-      if (shell.dataset.embedAllowfullscreen === 'true') {
-        iframe.allowFullscreen = true;
-      }
+    const iframe = document.createElement('iframe');
+    iframe.src = shell.dataset.embedSrc;
+    iframe.title = shell.dataset.embedTitle;
+    iframe.className = 'h-full w-full';
+    iframe.loading = 'eager';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
-      shell.replaceChildren(iframe);
-      iframe.focus();
-      track('Embed activated', { provider: shell.dataset.embedProvider });
-    }, { once: true });
-  });
+    if (shell.dataset.embedAllow) {
+      iframe.allow = shell.dataset.embedAllow;
+    }
+    if (shell.dataset.embedAllowfullscreen === 'true') {
+      iframe.allowFullscreen = true;
+    }
+
+    shell.replaceChildren(iframe);
+    track('Embed loaded', { provider: shell.dataset.embedProvider, trigger: 'viewport' });
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    shells.forEach(load);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      load(entry.target);
+    });
+  }, { threshold: 0.01 });
+
+  shells.forEach((shell) => observer.observe(shell));
 }
 
 function initReadingProgress() {

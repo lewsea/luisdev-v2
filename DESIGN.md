@@ -1,4 +1,4 @@
-# DESIGN.md — luisdev Theme Design Reference
+# DESIGN.md: luisdev Theme Design Reference
 
 A bento-grid personal portfolio and long-form blog built on Sage 11 (Acorn, Blade, Tailwind CSS v4, Vite).
 
@@ -6,11 +6,11 @@ A bento-grid personal portfolio and long-form blog built on Sage 11 (Acorn, Blad
 
 ## Design Philosophy
 
-The site is a **bento-grid portfolio** — a mosaic of self-contained cards that each surface one facet of the owner's identity (profile, work, hobbies, real-time data). The aesthetic is:
+The site is a **bento-grid portfolio**: a mosaic of self-contained cards that each surface one facet of the owner's identity (profile, work, hobbies, real-time data). The aesthetic is:
 
 - **Dark-first.** Dark mode is the default; light mode is opt-in and persisted in `localStorage`.
 - **Warm neutrals + neon-green accent.** Light surfaces use a cream/paper palette; the single accent color is a vivid neon green used for interactive highlights, live-status indicators, and call-to-action elements.
-- **Minimal chrome.** No persistent header or footer on the front page — the layout shell (`layouts/bento.blade.php`) renders only `<main>`.
+- **Minimal chrome.** No persistent header or footer on the front page; the layout shell (`layouts/bento.blade.php`) renders only `<main>`.
 - **Motion as delight.** Bento cards animate in with a short Web Animations stagger; hover states translate/lift cards; status dots pulse with CSS `animate-ping`. Reduced-motion users receive static states.
 
 ---
@@ -66,14 +66,14 @@ Tailwind's `--font-sans` CSS variable is overridden in `@theme` so the Google Sa
 
 ## Layout
 
-### Page Shell — `layouts/bento.blade.php`
+### Page Shell: `layouts/bento.blade.php`
 
 - No header or footer. Renders only `<main id="main">`.
 - Sets `bg-cream-100 dark:bg-neutral-950` on `<body>` along with `text-neutral-900 dark:text-neutral-100 antialiased transition-colors font-sans`.
 - Injects an inline `<script>` **before Vite assets** to read `localStorage` and apply `class="dark"` to `<html>` on first paint, preventing FOUC.
 - Favicon is an inline SVG emoji (`😁`).
 
-### Front Page — `front-page.blade.php`
+### Front Page: `front-page.blade.php`
 
 Extends `layouts.bento`. The outer wrapper is `mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8`.
 
@@ -96,7 +96,7 @@ Implemented with `flex flex-col gap-4 lg:flex-row lg:items-start` for the three 
 
 A `<div class="h-24">` spacer at the bottom prevents the floating pill from covering the last card.
 
-### Blog Shell — `layouts/site.blade.php`
+### Blog Shell: `layouts/site.blade.php`
 
 - The portfolio stays at `/`; the WordPress posts page renders at `/blog/` through `home.blade.php`.
 - A sticky, mobile-safe site header provides Home, Blog, search, and the theme toggle without appearing on the bento front page.
@@ -132,7 +132,7 @@ The foundational surface. Every bento panel is wrapped in this component.
 | -------- | --------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------- |
 | `cream`  | `bg-cream-50`, `border-cream-300/60`                      | `bg-neutral-900`, `border-neutral-800`               | Default card (profile, now, spotify, github) |
 | `dark`   | `bg-neutral-900`, `border-neutral-900`, `text-neutral-50` | `border-neutral-700`                                 | Dark cards in both modes (contact, clock)    |
-| `invert` | `bg-neutral-900`, `text-neutral-50`                       | `bg-neon-400`, `text-neutral-900`, `border-neon-400` | Quote card — inverts to neon in dark mode    |
+| `invert` | `bg-neutral-900`, `text-neutral-50`                       | `bg-neon-400`, `text-neutral-900`, `border-neon-400` | Quote card; inverts to neon in dark mode     |
 
 All cards share: `group relative overflow-hidden rounded-2xl shadow-sm transition hover:shadow-md`.
 
@@ -166,7 +166,7 @@ Used inline in the profile avatar and the "now" list items.
 
 An icon link button (`40×40 px`, `rounded-xl`) for social profiles.
 
-**Props:** `href`, `label`, `icon` (SVG path data), `imgSrc` (optional — uses `<img>` with `invert` filter instead of SVG).
+**Props:** `href`, `label`, `icon` (SVG path data), `imgSrc` (optional; uses `<img>` with `invert` filter instead of SVG).
 
 Dark base with neon-400 border and text on hover; translates up 0.5px.
 
@@ -194,17 +194,17 @@ Contains an animated `<x-bento.status-dot>` (ping + solid dot) as a live indicat
 
 ### Shared route components
 
-- `archive-discovery` — post search, RSS, top categories, and active series.
-- `breadcrumbs` — an accessible wrapper around Yoast breadcrumbs.
-- `feed-link` — reusable RSS discovery in the blog hero and footer.
+- `archive-discovery`: post search, RSS, top categories, and active series.
+- `breadcrumbs`: an accessible wrapper around Yoast breadcrumbs.
+- `feed-link`: reusable RSS discovery in the blog hero and footer.
 
 ### Single-article components
 
-- `reading-progress` — a 1px fixed progress indicator driven by the article's scroll distance.
-- `table-of-contents` — H2/H3 links with progressive active-section emphasis.
-- `series-navigation` — previous/next links plus part and total counts.
-- `share-actions` — X, LinkedIn, email, Web Share, and copy-link controls with an announced status.
-- `related-posts` — up to three cards selected by series, category, tag, and recent-post fallback.
+- `reading-progress`: a 1px fixed progress indicator driven by the article's scroll distance.
+- `table-of-contents`: H2/H3 links with progressive active-section emphasis.
+- `series-navigation`: previous/next links plus part and total counts.
+- `share-actions`: X, LinkedIn, email, Web Share, and copy-link controls with an announced status.
+- `related-posts`: up to three cards selected by series, category, tag, and recent-post fallback.
 
 `components/post-card.blade.php` is shared by every listing. It uses the `blog-card` image size, responsive `sizes`, primary category, optional series, reading time, author, date, and a safe text excerpt.
 
@@ -223,7 +223,7 @@ Contains an animated `<x-bento.status-dot>` (ping + solid dot) as a live indicat
 ### `youtube`
 
 - `<x-bento.card :padded="false">`.
-- Privacy-preserving click-to-load facade; the YouTube iframe is inserted only after activation and uses the no-cookie embed host.
+- Viewport-lazy facade; the YouTube iframe is inserted as the card enters view and uses the no-cookie embed host.
 
 ### `clock`
 
@@ -265,7 +265,7 @@ Contains an animated `<x-bento.status-dot>` (ping + solid dot) as a live indicat
 
 - `<x-bento.card>` (cream, flex-1 so it fills remaining height in its column).
 - Eyebrow: "On Repeat".
-- Click-to-load Spotify facade with a direct playlist fallback; no Spotify requests occur before activation.
+- Viewport-lazy Spotify facade with a direct playlist fallback; no Spotify request occurs until the card is near the viewport.
 
 ### `github`
 
@@ -320,7 +320,7 @@ All features are self-contained init functions called on `DOMContentLoaded`; the
 | `initBentoIntro()`      | Runs the reduced-motion-aware Web Animations intro                                                                          |
 | `initClock()`           | Updates the Philippine time/date and pauses while the document is hidden                                                    |
 | `initNyanTimer()`       | Updates the second counter and pauses while the document is hidden                                                          |
-| `initEmbedLoaders()`    | Inserts named third-party iframes only after explicit activation                                                            |
+| `initEmbedLoaders()`    | Inserts named third-party iframes when their cards enter the viewport                                                        |
 | `initAnalyticsEvents()` | Sends GTM `luisdev_interaction` events for contact, social/project, and embed interactions without adding personal data |
 | `initReadingProgress()` | Updates the fixed article progress bar with a `requestAnimationFrame`-throttled scroll calculation                          |
 | `initTableOfContents()` | Marks the currently visible H2/H3 with `aria-current` when `IntersectionObserver` is available                             |
@@ -364,10 +364,10 @@ All features are self-contained init functions called on `DOMContentLoaded`; the
 
 ## Dark Mode Implementation
 
-1. **Anti-FOUC** — Inline `<script>` in `<head>` reads `localStorage.theme`; if not `'light'`, adds `class="dark"` to `<html>` before any CSS is parsed.
-2. **Default** — Dark is the default; the script only removes `dark` when the stored value is explicitly `'light'`.
-3. **Toggle** — `initThemeToggle()` flips the `dark` class and writes to `localStorage`.
-4. **Tailwind variant** — `@custom-variant dark (&:where(.dark, .dark *))` in `app.css` — class-based dark mode, not `prefers-color-scheme`.
+1. **Anti-FOUC**: Inline `<script>` in `<head>` reads `localStorage.theme`; if not `'light'`, adds `class="dark"` to `<html>` before any CSS is parsed.
+2. **Default**: Dark is the default; the script only removes `dark` when the stored value is explicitly `'light'`.
+3. **Toggle**: `initThemeToggle()` flips the `dark` class and writes to `localStorage`.
+4. **Tailwind variant**: `@custom-variant dark (&:where(.dark, .dark *))` in `app.css`; class-based dark mode, not `prefers-color-scheme`.
 
 ---
 
@@ -377,7 +377,7 @@ All features are self-contained init functions called on `DOMContentLoaded`; the
 - `aria-label`, `aria-pressed`, and action-oriented title state on the theme toggle.
 - The clock uses a semantic `<time>` element without a per-second live-region announcement.
 - `aria-hidden="true"` on all decorative SVGs and glow blobs.
-- Every third-party iframe receives a meaningful title after activation.
+- Every third-party iframe receives a meaningful title when it is inserted.
 - `loading="lazy"` and intrinsic dimensions on non-critical local images.
 - Global visible focus treatment and reduced-motion overrides cover controls and animations.
 - Blog controls retain native links/buttons, announced copy/share status, no-JavaScript TOC/code readability, and explicit clipboard failure messages.
@@ -388,7 +388,7 @@ All features are self-contained init functions called on `DOMContentLoaded`; the
 
 - Yoast SEO owns live metadata, schema, breadcrumbs, and `sitemap_index.xml`. The fallback in `partials/head-seo.blade.php` is disabled while Yoast is active; search and 404 routes remain `noindex, follow`.
 - Yoast site representation is Person. Attachment detail pages are available to readers but noindexed.
-- Front-page embeds are privacy-safe placeholders until a visitor activates them.
+- Front-page embeds remain lightweight placeholders until their cards enter the viewport.
 - Google Tag Manager container `GTM-NK2CXS8T` is installed via WordPress enqueueing with the standard `gtm.js` data-layer bootstrap and no-script fallback.
 - `LUISDEV_GTM_ID` can override the default container in `wp-config.php`.
 - The analytics loader skips local, preview, admin, automated, and `DNT: 1` requests.

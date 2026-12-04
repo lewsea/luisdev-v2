@@ -2,7 +2,7 @@
     <x-bento.embed-loader
         class="aspect-video w-full"
         src="https://www.youtube-nocookie.com/embed/MBRqu0YOH14"
-        title="Optimistic Nihilism — Kurzgesagt"
+        title="Optimistic Nihilism - Kurzgesagt"
         provider="YouTube"
         fallbackHref="https://www.youtube.com/watch?v=MBRqu0YOH14"
         fallbackLabel="{{ __('Open the video on YouTube', 'sage') }}"

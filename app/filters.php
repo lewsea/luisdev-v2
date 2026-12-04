@@ -53,7 +53,7 @@ function luisdev_seo_fallback_description(): string
  */
 add_filter('pre_get_document_title', function ($title) {
     if (! defined('WPSEO_VERSION') && is_front_page()) {
-        return 'Luis Gudmalin — Web Developer';
+        return 'Luis Gudmalin | Web Developer';
     }
 
     return $title;
@@ -69,7 +69,7 @@ add_filter('wpseo_title', function ($title) {
         is_front_page()
         && ! get_post_meta(get_queried_object_id(), '_yoast_wpseo_title', true)
     ) {
-        return 'Luis Gudmalin — Web Developer';
+        return 'Luis Gudmalin | Web Developer';
     }
 
     return $title;
@@ -80,7 +80,7 @@ add_filter('wpseo_opengraph_title', function ($title) {
         is_front_page()
         && ! get_post_meta(get_queried_object_id(), '_yoast_wpseo_opengraph-title', true)
     ) {
-        return 'Luis Gudmalin — Web Developer';
+        return 'Luis Gudmalin | Web Developer';
     }
 
     return $title;
@@ -91,7 +91,7 @@ add_filter('wpseo_twitter_title', function ($title) {
         is_front_page()
         && ! get_post_meta(get_queried_object_id(), '_yoast_wpseo_twitter-title', true)
     ) {
-        return 'Luis Gudmalin — Web Developer';
+        return 'Luis Gudmalin | Web Developer';
     }
 
     return $title;

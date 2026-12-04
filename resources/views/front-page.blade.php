@@ -13,7 +13,7 @@
 
             {{-- Columns are balanced by hand so they end at roughly the same height on desktop --}}
 
-            {{-- Left column — hero identity, video, clock, nyan cat, Strava summary --}}
+            {{-- Left column: hero identity, video, clock, nyan cat, Strava summary --}}
             <div class="flex min-w-0 flex-col gap-4">
                 @include('partials.bento.profile')
                 @include('partials.bento.youtube')
@@ -22,14 +22,14 @@
                 @include('partials.bento.strava-summary')
             </div>
 
-            {{-- Middle column — quote, Spotify Wrapped, now --}}
+            {{-- Middle column: quote, Spotify Wrapped, now --}}
             <div class="flex min-w-0 flex-col gap-4">
                 @include('partials.bento.quote')
                 @include('partials.bento.wrapped')
                 @include('partials.bento.now')
             </div>
 
-            {{-- Right column — contact, Spotify, Strava ride --}}
+            {{-- Right column: contact, Spotify, Strava ride --}}
             <div class="flex min-w-0 flex-col gap-4">
                 @include('partials.bento.contact')
                 @include('partials.bento.spotify')
